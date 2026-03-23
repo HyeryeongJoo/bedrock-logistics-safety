@@ -1,0 +1,98 @@
+{
+  "/LogisticsStorage/Custom::S3AutoDeleteObjectsCustomResourceProvider": [
+    {
+      "type": "aws:cdk:is-custom-resource-handler-customResourceProvider",
+      "data": true
+    }
+  ],
+  "/LogisticsStorage/BootstrapVersion": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "BootstrapVersion"
+    }
+  ],
+  "/LogisticsStorage/CheckBootstrapVersion": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "CheckBootstrapVersion"
+    }
+  ],
+  "/LogisticsStorage/VideoAssets/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "VideoAssetsEC527575"
+    },
+    {
+      "type": "aws:cdk:analytics:mixin",
+      "data": {
+        "mixin": "aws-cdk-lib.aws_s3.mixins.BucketAutoDeleteObjects"
+      }
+    }
+  ],
+  "/LogisticsStorage/Custom::S3AutoDeleteObjectsCustomResourceProvider/Role": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "CustomS3AutoDeleteObjectsCustomResourceProviderRole3B1BD092"
+    }
+  ],
+  "/LogisticsStorage/Custom::S3AutoDeleteObjectsCustomResourceProvider/Handler": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "CustomS3AutoDeleteObjectsCustomResourceProviderHandler9D90184F"
+    }
+  ],
+  "/LogisticsStorage/SafetyResults/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "SafetyResultsC9EDE148"
+    }
+  ],
+  "/LogisticsStorage/CDKMetadata/Default": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "CDKMetadata"
+    }
+  ],
+  "/LogisticsStorage/Exports/Output{\"Fn::GetAtt\":[\"VideoAssetsEC527575\",\"Arn\"]}": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "ExportsOutputFnGetAttVideoAssetsEC527575Arn2944C023"
+    }
+  ],
+  "/LogisticsStorage/Exports/Output{\"Fn::GetAtt\":[\"SafetyResultsC9EDE148\",\"Arn\"]}": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "ExportsOutputFnGetAttSafetyResultsC9EDE148Arn9BEFA18C"
+    }
+  ],
+  "/LogisticsStorage/Exports/Output{\"Ref\":\"VideoAssetsEC527575\"}": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "ExportsOutputRefVideoAssetsEC52757547561F58"
+    }
+  ],
+  "/LogisticsStorage/Exports/Output{\"Ref\":\"SafetyResultsC9EDE148\"}": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "ExportsOutputRefSafetyResultsC9EDE148ACFD6E0C"
+    }
+  ],
+  "/LogisticsStorage/VideoAssets/Policy/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "VideoAssetsPolicyEDCDE653"
+    },
+    {
+      "type": "aws:cdk:analytics:mixin",
+      "data": {
+        "mixin": "aws-cdk-lib.aws_s3.mixins.BucketPolicyStatements"
+      }
+    }
+  ],
+  "/LogisticsStorage/VideoAssets/AutoDeleteObjectsCustomResource/Default": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "VideoAssetsAutoDeleteObjectsCustomResourceE25D13B6"
+    }
+  ]
+}

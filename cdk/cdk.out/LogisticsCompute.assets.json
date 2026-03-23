@@ -1,0 +1,36 @@
+{
+  "version": "52.0.0",
+  "files": {
+    "46261b2cfbf86284b6eaa3dbe3be8bd8f7aafcc00a2a5db470d64af593bc7ade": {
+      "displayName": "LogisticsCompute Template",
+      "source": {
+        "path": "LogisticsCompute.template.json",
+        "packaging": "file"
+      },
+      "destinations": {
+        "current_account-us-east-1-d445a62e": {
+          "bucketName": "cdk-hnb659fds-assets-${AWS::AccountId}-us-east-1",
+          "objectKey": "46261b2cfbf86284b6eaa3dbe3be8bd8f7aafcc00a2a5db470d64af593bc7ade.json",
+          "region": "us-east-1",
+          "assumeRoleArn": "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/cdk-hnb659fds-file-publishing-role-${AWS::AccountId}-us-east-1"
+        }
+      }
+    }
+  },
+  "dockerImages": {
+    "d55e22df53be333bb2db6d82f9119b2c6ed218932a09e07cdd3a13569cdd1937": {
+      "displayName": "AppTask/App/AssetImage",
+      "source": {
+        "directory": "asset.d55e22df53be333bb2db6d82f9119b2c6ed218932a09e07cdd3a13569cdd1937"
+      },
+      "destinations": {
+        "current_account-us-east-1-2d17d44a": {
+          "repositoryName": "cdk-hnb659fds-container-assets-${AWS::AccountId}-us-east-1",
+          "imageTag": "d55e22df53be333bb2db6d82f9119b2c6ed218932a09e07cdd3a13569cdd1937",
+          "region": "us-east-1",
+          "assumeRoleArn": "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/cdk-hnb659fds-image-publishing-role-${AWS::AccountId}-us-east-1"
+        }
+      }
+    }
+  }
+}

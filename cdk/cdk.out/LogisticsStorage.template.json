@@ -1,0 +1,283 @@
+{
+ "Resources": {
+  "VideoAssetsEC527575": {
+   "Type": "AWS::S3::Bucket",
+   "Properties": {
+    "LifecycleConfiguration": {
+     "Rules": [
+      {
+       "ExpirationInDays": 7,
+       "Id": "CleanupVideos",
+       "Prefix": "videos/",
+       "Status": "Enabled"
+      }
+     ]
+    },
+    "Tags": [
+     {
+      "Key": "aws-cdk:auto-delete-objects",
+      "Value": "true"
+     }
+    ]
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "LogisticsStorage/VideoAssets/Resource"
+   }
+  },
+  "VideoAssetsPolicyEDCDE653": {
+   "Type": "AWS::S3::BucketPolicy",
+   "Properties": {
+    "Bucket": {
+     "Ref": "VideoAssetsEC527575"
+    },
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": [
+        "s3:PutBucketPolicy",
+        "s3:GetBucket*",
+        "s3:List*",
+        "s3:DeleteObject*"
+       ],
+       "Effect": "Allow",
+       "Principal": {
+        "AWS": {
+         "Fn::GetAtt": [
+          "CustomS3AutoDeleteObjectsCustomResourceProviderRole3B1BD092",
+          "Arn"
+         ]
+        }
+       },
+       "Resource": [
+        {
+         "Fn::GetAtt": [
+          "VideoAssetsEC527575",
+          "Arn"
+         ]
+        },
+        {
+         "Fn::Join": [
+          "",
+          [
+           {
+            "Fn::GetAtt": [
+             "VideoAssetsEC527575",
+             "Arn"
+            ]
+           },
+           "/*"
+          ]
+         ]
+        }
+       ]
+      }
+     ],
+     "Version": "2012-10-17"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "LogisticsStorage/VideoAssets/Policy/Resource"
+   }
+  },
+  "VideoAssetsAutoDeleteObjectsCustomResourceE25D13B6": {
+   "Type": "Custom::S3AutoDeleteObjects",
+   "Properties": {
+    "ServiceToken": {
+     "Fn::GetAtt": [
+      "CustomS3AutoDeleteObjectsCustomResourceProviderHandler9D90184F",
+      "Arn"
+     ]
+    },
+    "BucketName": {
+     "Ref": "VideoAssetsEC527575"
+    }
+   },
+   "DependsOn": [
+    "VideoAssetsPolicyEDCDE653"
+   ],
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "LogisticsStorage/VideoAssets/AutoDeleteObjectsCustomResource/Default"
+   }
+  },
+  "CustomS3AutoDeleteObjectsCustomResourceProviderRole3B1BD092": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Version": "2012-10-17",
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "lambda.amazonaws.com"
+       }
+      }
+     ]
+    },
+    "ManagedPolicyArns": [
+     {
+      "Fn::Sub": "arn:${AWS::Partition}:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "LogisticsStorage/Custom::S3AutoDeleteObjectsCustomResourceProvider/Role"
+   }
+  },
+  "CustomS3AutoDeleteObjectsCustomResourceProviderHandler9D90184F": {
+   "Type": "AWS::Lambda::Function",
+   "Properties": {
+    "Code": {
+     "S3Bucket": {
+      "Fn::Sub": "cdk-hnb659fds-assets-${AWS::AccountId}-us-east-1"
+     },
+     "S3Key": "faa95a81ae7d7373f3e1f242268f904eb748d8d0fdd306e8a6fe515a1905a7d6.zip"
+    },
+    "Timeout": 900,
+    "MemorySize": 128,
+    "Handler": "index.handler",
+    "Role": {
+     "Fn::GetAtt": [
+      "CustomS3AutoDeleteObjectsCustomResourceProviderRole3B1BD092",
+      "Arn"
+     ]
+    },
+    "Runtime": "nodejs22.x",
+    "Description": {
+     "Fn::Join": [
+      "",
+      [
+       "Lambda function for auto-deleting objects in ",
+       {
+        "Ref": "VideoAssetsEC527575"
+       },
+       " S3 bucket."
+      ]
+     ]
+    }
+   },
+   "DependsOn": [
+    "CustomS3AutoDeleteObjectsCustomResourceProviderRole3B1BD092"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "LogisticsStorage/Custom::S3AutoDeleteObjectsCustomResourceProvider/Handler",
+    "aws:asset:path": "asset.faa95a81ae7d7373f3e1f242268f904eb748d8d0fdd306e8a6fe515a1905a7d6",
+    "aws:asset:property": "Code"
+   }
+  },
+  "SafetyResultsC9EDE148": {
+   "Type": "AWS::DynamoDB::Table",
+   "Properties": {
+    "AttributeDefinitions": [
+     {
+      "AttributeName": "request_id",
+      "AttributeType": "S"
+     }
+    ],
+    "BillingMode": "PAY_PER_REQUEST",
+    "KeySchema": [
+     {
+      "AttributeName": "request_id",
+      "KeyType": "HASH"
+     }
+    ],
+    "TimeToLiveSpecification": {
+     "AttributeName": "ttl",
+     "Enabled": true
+    }
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "LogisticsStorage/SafetyResults/Resource"
+   }
+  },
+  "CDKMetadata": {
+   "Type": "AWS::CDK::Metadata",
+   "Properties": {
+    "Analytics": "v2:deflate64:H4sIAAAAAAAA/5WMwU7DMBBEv6U5OwtNeuLWljtRw61CyHGWsk1sS9l1S2T531FjocKR087qzbwKqs0GHlf6yqXph3KkDmIr2gxKX/k9cg1xF8yAovYfLqdjLCx9kSueit+zW59rWBBDrm6D+GccUfClO6MRLtKbyqjxI5n5bs3/P9x50IoWtOgWdVL97LT1fQfxVXcj3vRLSEntA4u3B2QfJrOQe/6DmslfqMdppxnVlhmlFX0id1I/jaSaWT69e6hhXcG6Wp2ZqJyCE7IIh3y/AbTNsqZbAQAA"
+   },
+   "Metadata": {
+    "aws:cdk:path": "LogisticsStorage/CDKMetadata/Default"
+   }
+  }
+ },
+ "Outputs": {
+  "ExportsOutputFnGetAttVideoAssetsEC527575Arn2944C023": {
+   "Value": {
+    "Fn::GetAtt": [
+     "VideoAssetsEC527575",
+     "Arn"
+    ]
+   },
+   "Export": {
+    "Name": "LogisticsStorage:ExportsOutputFnGetAttVideoAssetsEC527575Arn2944C023"
+   }
+  },
+  "ExportsOutputFnGetAttSafetyResultsC9EDE148Arn9BEFA18C": {
+   "Value": {
+    "Fn::GetAtt": [
+     "SafetyResultsC9EDE148",
+     "Arn"
+    ]
+   },
+   "Export": {
+    "Name": "LogisticsStorage:ExportsOutputFnGetAttSafetyResultsC9EDE148Arn9BEFA18C"
+   }
+  },
+  "ExportsOutputRefVideoAssetsEC52757547561F58": {
+   "Value": {
+    "Ref": "VideoAssetsEC527575"
+   },
+   "Export": {
+    "Name": "LogisticsStorage:ExportsOutputRefVideoAssetsEC52757547561F58"
+   }
+  },
+  "ExportsOutputRefSafetyResultsC9EDE148ACFD6E0C": {
+   "Value": {
+    "Ref": "SafetyResultsC9EDE148"
+   },
+   "Export": {
+    "Name": "LogisticsStorage:ExportsOutputRefSafetyResultsC9EDE148ACFD6E0C"
+   }
+  }
+ },
+ "Parameters": {
+  "BootstrapVersion": {
+   "Type": "AWS::SSM::Parameter::Value<String>",
+   "Default": "/cdk-bootstrap/hnb659fds/version",
+   "Description": "Version of the CDK Bootstrap resources in this environment, automatically retrieved from SSM Parameter Store. [cdk:skip]"
+  }
+ },
+ "Rules": {
+  "CheckBootstrapVersion": {
+   "Assertions": [
+    {
+     "Assert": {
+      "Fn::Not": [
+       {
+        "Fn::Contains": [
+         [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+         ],
+         {
+          "Ref": "BootstrapVersion"
+         }
+        ]
+       }
+      ]
+     },
+     "AssertDescription": "CDK bootstrap stack version 6 required. Please run 'cdk bootstrap' with a recent version of the CDK CLI."
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,21 @@
+{
+  "version": "52.0.0",
+  "files": {
+    "cbb1bd2d33e63792cd17312fca77708f741f060967dbcc89cfca3e956e64ed06": {
+      "displayName": "LogisticsCdn Template",
+      "source": {
+        "path": "LogisticsCdn.template.json",
+        "packaging": "file"
+      },
+      "destinations": {
+        "current_account-us-east-1-3d54d83a": {
+          "bucketName": "cdk-hnb659fds-assets-${AWS::AccountId}-us-east-1",
+          "objectKey": "cbb1bd2d33e63792cd17312fca77708f741f060967dbcc89cfca3e956e64ed06.json",
+          "region": "us-east-1",
+          "assumeRoleArn": "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/cdk-hnb659fds-file-publishing-role-${AWS::AccountId}-us-east-1"
+        }
+      }
+    }
+  },
+  "dockerImages": {}
+}

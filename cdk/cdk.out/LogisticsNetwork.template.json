@@ -1,0 +1,507 @@
+{
+ "Resources": {
+  "LogisticsVpc5E3BD24A": {
+   "Type": "AWS::EC2::VPC",
+   "Properties": {
+    "CidrBlock": "10.0.0.0/16",
+    "EnableDnsHostnames": true,
+    "EnableDnsSupport": true,
+    "InstanceTenancy": "default",
+    "Tags": [
+     {
+      "Key": "Name",
+      "Value": "LogisticsNetwork/LogisticsVpc"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "LogisticsNetwork/LogisticsVpc/Resource"
+   }
+  },
+  "LogisticsVpcPublicSubnet1Subnet47B75B63": {
+   "Type": "AWS::EC2::Subnet",
+   "Properties": {
+    "AvailabilityZone": {
+     "Fn::Select": [
+      0,
+      {
+       "Fn::GetAZs": ""
+      }
+     ]
+    },
+    "CidrBlock": "10.0.0.0/24",
+    "MapPublicIpOnLaunch": true,
+    "Tags": [
+     {
+      "Key": "aws-cdk:subnet-name",
+      "Value": "Public"
+     },
+     {
+      "Key": "aws-cdk:subnet-type",
+      "Value": "Public"
+     },
+     {
+      "Key": "Name",
+      "Value": "LogisticsNetwork/LogisticsVpc/PublicSubnet1"
+     }
+    ],
+    "VpcId": {
+     "Ref": "LogisticsVpc5E3BD24A"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "LogisticsNetwork/LogisticsVpc/PublicSubnet1/Subnet"
+   }
+  },
+  "LogisticsVpcPublicSubnet1RouteTable099085B6": {
+   "Type": "AWS::EC2::RouteTable",
+   "Properties": {
+    "Tags": [
+     {
+      "Key": "Name",
+      "Value": "LogisticsNetwork/LogisticsVpc/PublicSubnet1"
+     }
+    ],
+    "VpcId": {
+     "Ref": "LogisticsVpc5E3BD24A"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "LogisticsNetwork/LogisticsVpc/PublicSubnet1/RouteTable"
+   }
+  },
+  "LogisticsVpcPublicSubnet1RouteTableAssociation1CD4979C": {
+   "Type": "AWS::EC2::SubnetRouteTableAssociation",
+   "Properties": {
+    "RouteTableId": {
+     "Ref": "LogisticsVpcPublicSubnet1RouteTable099085B6"
+    },
+    "SubnetId": {
+     "Ref": "LogisticsVpcPublicSubnet1Subnet47B75B63"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "LogisticsNetwork/LogisticsVpc/PublicSubnet1/RouteTableAssociation"
+   }
+  },
+  "LogisticsVpcPublicSubnet1DefaultRouteFC477EB2": {
+   "Type": "AWS::EC2::Route",
+   "Properties": {
+    "DestinationCidrBlock": "0.0.0.0/0",
+    "GatewayId": {
+     "Ref": "LogisticsVpcIGW69CDCEEF"
+    },
+    "RouteTableId": {
+     "Ref": "LogisticsVpcPublicSubnet1RouteTable099085B6"
+    }
+   },
+   "DependsOn": [
+    "LogisticsVpcVPCGW96758933"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "LogisticsNetwork/LogisticsVpc/PublicSubnet1/DefaultRoute"
+   }
+  },
+  "LogisticsVpcPublicSubnet1EIP9316C1F1": {
+   "Type": "AWS::EC2::EIP",
+   "Properties": {
+    "Domain": "vpc",
+    "Tags": [
+     {
+      "Key": "Name",
+      "Value": "LogisticsNetwork/LogisticsVpc/PublicSubnet1"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "LogisticsNetwork/LogisticsVpc/PublicSubnet1/EIP"
+   }
+  },
+  "LogisticsVpcPublicSubnet1NATGateway50A6404A": {
+   "Type": "AWS::EC2::NatGateway",
+   "Properties": {
+    "AllocationId": {
+     "Fn::GetAtt": [
+      "LogisticsVpcPublicSubnet1EIP9316C1F1",
+      "AllocationId"
+     ]
+    },
+    "SubnetId": {
+     "Ref": "LogisticsVpcPublicSubnet1Subnet47B75B63"
+    },
+    "Tags": [
+     {
+      "Key": "Name",
+      "Value": "LogisticsNetwork/LogisticsVpc/PublicSubnet1"
+     }
+    ]
+   },
+   "DependsOn": [
+    "LogisticsVpcPublicSubnet1DefaultRouteFC477EB2",
+    "LogisticsVpcPublicSubnet1RouteTableAssociation1CD4979C"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "LogisticsNetwork/LogisticsVpc/PublicSubnet1/NATGateway"
+   }
+  },
+  "LogisticsVpcPublicSubnet2Subnet66E62CD9": {
+   "Type": "AWS::EC2::Subnet",
+   "Properties": {
+    "AvailabilityZone": {
+     "Fn::Select": [
+      1,
+      {
+       "Fn::GetAZs": ""
+      }
+     ]
+    },
+    "CidrBlock": "10.0.1.0/24",
+    "MapPublicIpOnLaunch": true,
+    "Tags": [
+     {
+      "Key": "aws-cdk:subnet-name",
+      "Value": "Public"
+     },
+     {
+      "Key": "aws-cdk:subnet-type",
+      "Value": "Public"
+     },
+     {
+      "Key": "Name",
+      "Value": "LogisticsNetwork/LogisticsVpc/PublicSubnet2"
+     }
+    ],
+    "VpcId": {
+     "Ref": "LogisticsVpc5E3BD24A"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "LogisticsNetwork/LogisticsVpc/PublicSubnet2/Subnet"
+   }
+  },
+  "LogisticsVpcPublicSubnet2RouteTable4DF2AF4B": {
+   "Type": "AWS::EC2::RouteTable",
+   "Properties": {
+    "Tags": [
+     {
+      "Key": "Name",
+      "Value": "LogisticsNetwork/LogisticsVpc/PublicSubnet2"
+     }
+    ],
+    "VpcId": {
+     "Ref": "LogisticsVpc5E3BD24A"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "LogisticsNetwork/LogisticsVpc/PublicSubnet2/RouteTable"
+   }
+  },
+  "LogisticsVpcPublicSubnet2RouteTableAssociationDCC13F29": {
+   "Type": "AWS::EC2::SubnetRouteTableAssociation",
+   "Properties": {
+    "RouteTableId": {
+     "Ref": "LogisticsVpcPublicSubnet2RouteTable4DF2AF4B"
+    },
+    "SubnetId": {
+     "Ref": "LogisticsVpcPublicSubnet2Subnet66E62CD9"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "LogisticsNetwork/LogisticsVpc/PublicSubnet2/RouteTableAssociation"
+   }
+  },
+  "LogisticsVpcPublicSubnet2DefaultRoute2BE1523D": {
+   "Type": "AWS::EC2::Route",
+   "Properties": {
+    "DestinationCidrBlock": "0.0.0.0/0",
+    "GatewayId": {
+     "Ref": "LogisticsVpcIGW69CDCEEF"
+    },
+    "RouteTableId": {
+     "Ref": "LogisticsVpcPublicSubnet2RouteTable4DF2AF4B"
+    }
+   },
+   "DependsOn": [
+    "LogisticsVpcVPCGW96758933"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "LogisticsNetwork/LogisticsVpc/PublicSubnet2/DefaultRoute"
+   }
+  },
+  "LogisticsVpcPrivateSubnet1Subnet34601E51": {
+   "Type": "AWS::EC2::Subnet",
+   "Properties": {
+    "AvailabilityZone": {
+     "Fn::Select": [
+      0,
+      {
+       "Fn::GetAZs": ""
+      }
+     ]
+    },
+    "CidrBlock": "10.0.2.0/24",
+    "MapPublicIpOnLaunch": false,
+    "Tags": [
+     {
+      "Key": "aws-cdk:subnet-name",
+      "Value": "Private"
+     },
+     {
+      "Key": "aws-cdk:subnet-type",
+      "Value": "Private"
+     },
+     {
+      "Key": "Name",
+      "Value": "LogisticsNetwork/LogisticsVpc/PrivateSubnet1"
+     }
+    ],
+    "VpcId": {
+     "Ref": "LogisticsVpc5E3BD24A"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "LogisticsNetwork/LogisticsVpc/PrivateSubnet1/Subnet"
+   }
+  },
+  "LogisticsVpcPrivateSubnet1RouteTable4D1AB333": {
+   "Type": "AWS::EC2::RouteTable",
+   "Properties": {
+    "Tags": [
+     {
+      "Key": "Name",
+      "Value": "LogisticsNetwork/LogisticsVpc/PrivateSubnet1"
+     }
+    ],
+    "VpcId": {
+     "Ref": "LogisticsVpc5E3BD24A"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "LogisticsNetwork/LogisticsVpc/PrivateSubnet1/RouteTable"
+   }
+  },
+  "LogisticsVpcPrivateSubnet1RouteTableAssociation21D265F3": {
+   "Type": "AWS::EC2::SubnetRouteTableAssociation",
+   "Properties": {
+    "RouteTableId": {
+     "Ref": "LogisticsVpcPrivateSubnet1RouteTable4D1AB333"
+    },
+    "SubnetId": {
+     "Ref": "LogisticsVpcPrivateSubnet1Subnet34601E51"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "LogisticsNetwork/LogisticsVpc/PrivateSubnet1/RouteTableAssociation"
+   }
+  },
+  "LogisticsVpcPrivateSubnet1DefaultRoute02D970B8": {
+   "Type": "AWS::EC2::Route",
+   "Properties": {
+    "DestinationCidrBlock": "0.0.0.0/0",
+    "NatGatewayId": {
+     "Ref": "LogisticsVpcPublicSubnet1NATGateway50A6404A"
+    },
+    "RouteTableId": {
+     "Ref": "LogisticsVpcPrivateSubnet1RouteTable4D1AB333"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "LogisticsNetwork/LogisticsVpc/PrivateSubnet1/DefaultRoute"
+   }
+  },
+  "LogisticsVpcPrivateSubnet2Subnet71C0F73D": {
+   "Type": "AWS::EC2::Subnet",
+   "Properties": {
+    "AvailabilityZone": {
+     "Fn::Select": [
+      1,
+      {
+       "Fn::GetAZs": ""
+      }
+     ]
+    },
+    "CidrBlock": "10.0.3.0/24",
+    "MapPublicIpOnLaunch": false,
+    "Tags": [
+     {
+      "Key": "aws-cdk:subnet-name",
+      "Value": "Private"
+     },
+     {
+      "Key": "aws-cdk:subnet-type",
+      "Value": "Private"
+     },
+     {
+      "Key": "Name",
+      "Value": "LogisticsNetwork/LogisticsVpc/PrivateSubnet2"
+     }
+    ],
+    "VpcId": {
+     "Ref": "LogisticsVpc5E3BD24A"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "LogisticsNetwork/LogisticsVpc/PrivateSubnet2/Subnet"
+   }
+  },
+  "LogisticsVpcPrivateSubnet2RouteTableF263F0C3": {
+   "Type": "AWS::EC2::RouteTable",
+   "Properties": {
+    "Tags": [
+     {
+      "Key": "Name",
+      "Value": "LogisticsNetwork/LogisticsVpc/PrivateSubnet2"
+     }
+    ],
+    "VpcId": {
+     "Ref": "LogisticsVpc5E3BD24A"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "LogisticsNetwork/LogisticsVpc/PrivateSubnet2/RouteTable"
+   }
+  },
+  "LogisticsVpcPrivateSubnet2RouteTableAssociation138E37AA": {
+   "Type": "AWS::EC2::SubnetRouteTableAssociation",
+   "Properties": {
+    "RouteTableId": {
+     "Ref": "LogisticsVpcPrivateSubnet2RouteTableF263F0C3"
+    },
+    "SubnetId": {
+     "Ref": "LogisticsVpcPrivateSubnet2Subnet71C0F73D"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "LogisticsNetwork/LogisticsVpc/PrivateSubnet2/RouteTableAssociation"
+   }
+  },
+  "LogisticsVpcPrivateSubnet2DefaultRouteEF3503F0": {
+   "Type": "AWS::EC2::Route",
+   "Properties": {
+    "DestinationCidrBlock": "0.0.0.0/0",
+    "NatGatewayId": {
+     "Ref": "LogisticsVpcPublicSubnet1NATGateway50A6404A"
+    },
+    "RouteTableId": {
+     "Ref": "LogisticsVpcPrivateSubnet2RouteTableF263F0C3"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "LogisticsNetwork/LogisticsVpc/PrivateSubnet2/DefaultRoute"
+   }
+  },
+  "LogisticsVpcIGW69CDCEEF": {
+   "Type": "AWS::EC2::InternetGateway",
+   "Properties": {
+    "Tags": [
+     {
+      "Key": "Name",
+      "Value": "LogisticsNetwork/LogisticsVpc"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "LogisticsNetwork/LogisticsVpc/IGW"
+   }
+  },
+  "LogisticsVpcVPCGW96758933": {
+   "Type": "AWS::EC2::VPCGatewayAttachment",
+   "Properties": {
+    "InternetGatewayId": {
+     "Ref": "LogisticsVpcIGW69CDCEEF"
+    },
+    "VpcId": {
+     "Ref": "LogisticsVpc5E3BD24A"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "LogisticsNetwork/LogisticsVpc/VPCGW"
+   }
+  },
+  "CDKMetadata": {
+   "Type": "AWS::CDK::Metadata",
+   "Properties": {
+    "Analytics": "v2:deflate64:H4sIAAAAAAAA/0WOQQqDMBREz+I+pm3qBURKcVOCFrflJ/3FVE2K+amIePciFl3NzGMYRnCRJPwYweBj/Wzi1ig+lQS6YTD4B2rBp+qjWfaylcyYDKo1ugzKIi1sd4ULhHdQLe58Z6n3Thsg4+xWXswll4vcgK5AOMDIZG++QLgP55awt7gV1if/lBKBrju0NLMCvQu9xpnJkWpnD2d+Evwkorc3Ju6DJdMhL1b9AayqN+v4AAAA"
+   },
+   "Metadata": {
+    "aws:cdk:path": "LogisticsNetwork/CDKMetadata/Default"
+   }
+  }
+ },
+ "Outputs": {
+  "ExportsOutputRefLogisticsVpcPublicSubnet1Subnet47B75B63BDDDC36E": {
+   "Value": {
+    "Ref": "LogisticsVpcPublicSubnet1Subnet47B75B63"
+   },
+   "Export": {
+    "Name": "LogisticsNetwork:ExportsOutputRefLogisticsVpcPublicSubnet1Subnet47B75B63BDDDC36E"
+   }
+  },
+  "ExportsOutputRefLogisticsVpcPublicSubnet2Subnet66E62CD96ADA86C7": {
+   "Value": {
+    "Ref": "LogisticsVpcPublicSubnet2Subnet66E62CD9"
+   },
+   "Export": {
+    "Name": "LogisticsNetwork:ExportsOutputRefLogisticsVpcPublicSubnet2Subnet66E62CD96ADA86C7"
+   }
+  },
+  "ExportsOutputRefLogisticsVpc5E3BD24A7DABC929": {
+   "Value": {
+    "Ref": "LogisticsVpc5E3BD24A"
+   },
+   "Export": {
+    "Name": "LogisticsNetwork:ExportsOutputRefLogisticsVpc5E3BD24A7DABC929"
+   }
+  },
+  "ExportsOutputRefLogisticsVpcPrivateSubnet1Subnet34601E5173BEF8E8": {
+   "Value": {
+    "Ref": "LogisticsVpcPrivateSubnet1Subnet34601E51"
+   },
+   "Export": {
+    "Name": "LogisticsNetwork:ExportsOutputRefLogisticsVpcPrivateSubnet1Subnet34601E5173BEF8E8"
+   }
+  },
+  "ExportsOutputRefLogisticsVpcPrivateSubnet2Subnet71C0F73D90264742": {
+   "Value": {
+    "Ref": "LogisticsVpcPrivateSubnet2Subnet71C0F73D"
+   },
+   "Export": {
+    "Name": "LogisticsNetwork:ExportsOutputRefLogisticsVpcPrivateSubnet2Subnet71C0F73D90264742"
+   }
+  }
+ },
+ "Parameters": {
+  "BootstrapVersion": {
+   "Type": "AWS::SSM::Parameter::Value<String>",
+   "Default": "/cdk-bootstrap/hnb659fds/version",
+   "Description": "Version of the CDK Bootstrap resources in this environment, automatically retrieved from SSM Parameter Store. [cdk:skip]"
+  }
+ },
+ "Rules": {
+  "CheckBootstrapVersion": {
+   "Assertions": [
+    {
+     "Assert": {
+      "Fn::Not": [
+       {
+        "Fn::Contains": [
+         [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+         ],
+         {
+          "Ref": "BootstrapVersion"
+         }
+        ]
+       }
+      ]
+     },
+     "AssertDescription": "CDK bootstrap stack version 6 required. Please run 'cdk bootstrap' with a recent version of the CDK CLI."
+    }
+   ]
+  }
+ }
+}

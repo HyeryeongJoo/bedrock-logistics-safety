@@ -1,0 +1,4 @@
+streamlit==1.41.1
+boto3==1.36.7
+pydantic==2.10.5
+pydantic-settings==2.7.1

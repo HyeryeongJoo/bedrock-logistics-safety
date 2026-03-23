@@ -1,0 +1,176 @@
+{
+  "/LogisticsNetwork/BootstrapVersion": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "BootstrapVersion"
+    }
+  ],
+  "/LogisticsNetwork/CheckBootstrapVersion": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "CheckBootstrapVersion"
+    }
+  ],
+  "/LogisticsNetwork/LogisticsVpc/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "LogisticsVpc5E3BD24A"
+    }
+  ],
+  "/LogisticsNetwork/LogisticsVpc/IGW": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "LogisticsVpcIGW69CDCEEF"
+    }
+  ],
+  "/LogisticsNetwork/LogisticsVpc/VPCGW": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "LogisticsVpcVPCGW96758933"
+    }
+  ],
+  "/LogisticsNetwork/CDKMetadata/Default": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "CDKMetadata"
+    }
+  ],
+  "/LogisticsNetwork/Exports/Output{\"Ref\":\"LogisticsVpcPublicSubnet1Subnet47B75B63\"}": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "ExportsOutputRefLogisticsVpcPublicSubnet1Subnet47B75B63BDDDC36E"
+    }
+  ],
+  "/LogisticsNetwork/Exports/Output{\"Ref\":\"LogisticsVpcPublicSubnet2Subnet66E62CD9\"}": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "ExportsOutputRefLogisticsVpcPublicSubnet2Subnet66E62CD96ADA86C7"
+    }
+  ],
+  "/LogisticsNetwork/Exports/Output{\"Ref\":\"LogisticsVpc5E3BD24A\"}": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "ExportsOutputRefLogisticsVpc5E3BD24A7DABC929"
+    }
+  ],
+  "/LogisticsNetwork/Exports/Output{\"Ref\":\"LogisticsVpcPrivateSubnet1Subnet34601E51\"}": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "ExportsOutputRefLogisticsVpcPrivateSubnet1Subnet34601E5173BEF8E8"
+    }
+  ],
+  "/LogisticsNetwork/Exports/Output{\"Ref\":\"LogisticsVpcPrivateSubnet2Subnet71C0F73D\"}": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "ExportsOutputRefLogisticsVpcPrivateSubnet2Subnet71C0F73D90264742"
+    }
+  ],
+  "/LogisticsNetwork/LogisticsVpc/PublicSubnet1/Subnet": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "LogisticsVpcPublicSubnet1Subnet47B75B63"
+    }
+  ],
+  "/LogisticsNetwork/LogisticsVpc/PublicSubnet1/RouteTable": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "LogisticsVpcPublicSubnet1RouteTable099085B6"
+    }
+  ],
+  "/LogisticsNetwork/LogisticsVpc/PublicSubnet1/RouteTableAssociation": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "LogisticsVpcPublicSubnet1RouteTableAssociation1CD4979C"
+    }
+  ],
+  "/LogisticsNetwork/LogisticsVpc/PublicSubnet1/DefaultRoute": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "LogisticsVpcPublicSubnet1DefaultRouteFC477EB2"
+    }
+  ],
+  "/LogisticsNetwork/LogisticsVpc/PublicSubnet1/EIP": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "LogisticsVpcPublicSubnet1EIP9316C1F1"
+    }
+  ],
+  "/LogisticsNetwork/LogisticsVpc/PublicSubnet1/NATGateway": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "LogisticsVpcPublicSubnet1NATGateway50A6404A"
+    }
+  ],
+  "/LogisticsNetwork/LogisticsVpc/PublicSubnet2/Subnet": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "LogisticsVpcPublicSubnet2Subnet66E62CD9"
+    }
+  ],
+  "/LogisticsNetwork/LogisticsVpc/PublicSubnet2/RouteTable": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "LogisticsVpcPublicSubnet2RouteTable4DF2AF4B"
+    }
+  ],
+  "/LogisticsNetwork/LogisticsVpc/PublicSubnet2/RouteTableAssociation": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "LogisticsVpcPublicSubnet2RouteTableAssociationDCC13F29"
+    }
+  ],
+  "/LogisticsNetwork/LogisticsVpc/PublicSubnet2/DefaultRoute": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "LogisticsVpcPublicSubnet2DefaultRoute2BE1523D"
+    }
+  ],
+  "/LogisticsNetwork/LogisticsVpc/PrivateSubnet1/Subnet": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "LogisticsVpcPrivateSubnet1Subnet34601E51"
+    }
+  ],
+  "/LogisticsNetwork/LogisticsVpc/PrivateSubnet1/RouteTable": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "LogisticsVpcPrivateSubnet1RouteTable4D1AB333"
+    }
+  ],
+  "/LogisticsNetwork/LogisticsVpc/PrivateSubnet1/RouteTableAssociation": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "LogisticsVpcPrivateSubnet1RouteTableAssociation21D265F3"
+    }
+  ],
+  "/LogisticsNetwork/LogisticsVpc/PrivateSubnet1/DefaultRoute": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "LogisticsVpcPrivateSubnet1DefaultRoute02D970B8"
+    }
+  ],
+  "/LogisticsNetwork/LogisticsVpc/PrivateSubnet2/Subnet": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "LogisticsVpcPrivateSubnet2Subnet71C0F73D"
+    }
+  ],
+  "/LogisticsNetwork/LogisticsVpc/PrivateSubnet2/RouteTable": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "LogisticsVpcPrivateSubnet2RouteTableF263F0C3"
+    }
+  ],
+  "/LogisticsNetwork/LogisticsVpc/PrivateSubnet2/RouteTableAssociation": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "LogisticsVpcPrivateSubnet2RouteTableAssociation138E37AA"
+    }
+  ],
+  "/LogisticsNetwork/LogisticsVpc/PrivateSubnet2/DefaultRoute": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "LogisticsVpcPrivateSubnet2DefaultRouteEF3503F0"
+    }
+  ]
+}
