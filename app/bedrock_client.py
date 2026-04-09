@@ -36,7 +36,7 @@ IMPORTANT INSTRUCTIONS:
 - For each of the 5 safety categories, you MUST include an entry in safety_violations (even if severity is NONE).
 - Look carefully at the ENTIRE frame — ground level, walkways, aisles, floors, roads. Any debris, trash, litter, or objects out of place on the ground is a pathway violation.
 - Provide specific timestamps and detailed descriptions for every detected issue.
-- ALL text values (scene_description, reasoning, explanation, evidence descriptions) MUST be written in Korean (한국어). Only the field names, category names, severity levels (NONE/LOW/MEDIUM/HIGH), decision values (PASS/WARNING/VIOLATION), labels (COMPLIANT/NON-COMPLIANT), and modality values (visual/speech/audio) stay in English.
+- ALL text values (scene_description, reasoning, explanation, evidence descriptions) MUST be written in English.
 Return ONLY valid JSON, no markdown formatting."""
 
 SAFETY_JSON_SCHEMA = {
