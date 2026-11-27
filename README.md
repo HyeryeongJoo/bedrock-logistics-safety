@@ -4,6 +4,8 @@ Amazon Bedrock (TwelveLabs Pegasus 1.2)를 활용한 택배 물류 터미널 안
 
 ## Demo
 
+**데모 사이트**: https://d1gyncxf4k6ynh.cloudfront.net/
+
 CCTV/작업 카메라 영상을 업로드하면 Amazon Bedrock의 TwelveLabs Pegasus 1.2 멀티모달 AI가 영상의 시각, 음성을 종합 분석하여:
 
 - **Decision (PASS / WARNING / VIOLATION)**: 안전 규정 준수 여부 판정
